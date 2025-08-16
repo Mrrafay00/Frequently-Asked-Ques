@@ -1,409 +1,383 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frequently Asked Questions</title>
-    <!-- Google Fonts: Poppins for a clean, modern look -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* CSS Variables for a dark green and black theme */
-        :root {
-            --primary-color: #1a1a1a; /* Black */
-            --secondary-color: #004d40; /* Dark Green */
-            --text-color: #e0e0e0; /* Light Gray */
-            --card-bg-color: #2c2c2c; /* Dark Gray for cards */
-            --accent-color: #4CAF50; /* A slightly brighter green for accents */
-            --border-color: #444; /* Gray for subtle borders */
-            --shadow-color: rgba(0, 0, 0, 0.5);
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Frequently Asked Questions</title>
+<!-- Google Fonts: Poppins for a clean, modern look -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<!-- Font Awesome for icons -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+<style>
+  /* CSS Variables for a dark theme with green accents */
+  :root {
+    --primary-color: #1a1a1a; /* Black */
+    --secondary-color: #004d40; /* Dark Green */
+    --text-color: #e0e0e0; /* Light Gray */
+    --card-bg-color: #2c2c2c; /* Dark Gray for cards */
+    --accent-color: #4CAF50; /* Bright Green */
+    --border-color: #444; /* Borders */
+    --shadow-color: rgba(0, 0, 0, 0.5);
+  }
+  body.light-mode {
+    --primary-color: #f0f0f0;
+    --secondary-color: #81c784;
+    --text-color: #1a1a1a;
+    --card-bg-color: #ffffff;
+    --accent-color: #388e3c;
+    --border-color: #ddd;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    background-color: var(--primary-color);
+    color: var(--text-color);
+  }
 
-        body.light-mode {
-            /* This is here for the toggle, but will not be used per the prompt's instructions */
-            --primary-color: #f0f0f0;
-            --secondary-color: #81c784;
-            --text-color: #1a1a1a;
-            --card-bg-color: #ffffff;
-            --accent-color: #388e3c;
-            --border-color: #ddd;
-            --shadow-color: rgba(0, 0, 0, 0.1);
-        }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--primary-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
+  .container {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
 
-        .container {
-            width: 90%;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px 0;
-        }
+  /* Header styles */
+  .header {
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
 
-        /* ------------------- Header Section ------------------- */
-        .header {
-            text-align: center;
-            padding: 60px 20px 40px;
-        }
+  .header h1 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
 
-        .header h1 {
-            font-size: 2.5rem;
-            color: var(--secondary-color);
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
+  .header p {
+    font-size: 1rem;
+    color: var(--text-color);
+  }
 
-        .header p {
-            font-size: 1rem;
-            color: var(--text-color);
-        }
+  /* FAQ styles */
+  .faq-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
 
-        /* ------------------- FAQ Section ------------------- */
-        .faq-section {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+  .faq-item {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    overflow: hidden;
+  }
 
-        .faq-item {
-            background-color: var(--card-bg-color);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            box-shadow: 0 4px 8px var(--shadow-color);
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
+  .faq-question {
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    padding: 20px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+  }
 
-        .faq-question {
-            background-color: var(--card-bg-color);
-            color: var(--text-color);
-            padding: 20px;
-            width: 100%;
-            text-align: left;
-            border: none;
-            cursor: pointer;
-            outline: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: background-color 0.3s ease;
-        }
+  .faq-question:hover,
+  .faq-question:focus {
+    background-color: var(--secondary-color);
+  }
 
-        .faq-question:hover,
-        .faq-question:focus {
-            background-color: var(--secondary-color);
-        }
+  .faq-question.active {
+    background-color: var(--secondary-color);
+  }
 
-        .faq-question.active {
-            background-color: var(--secondary-color);
-            border-bottom: 1px solid var(--border-color);
-        }
+  .faq-question .icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+  }
 
-        .faq-question .icon {
-            font-size: 1.2rem;
-            transition: transform 0.3s ease;
-        }
+  .faq-question.active .icon {
+    transform: rotate(180deg);
+  }
 
-        .faq-question.active .icon {
-            transform: rotate(180deg);
-        }
+  .faq-answer {
+    background-color: var(--card-bg-color);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+    padding: 0 20px;
+  }
 
-        .faq-answer {
-            background-color: var(--card-bg-color);
-            padding: 0 20px;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
-        }
+  .faq-answer p {
+    padding: 20px 0;
+    color: #ccc;
+  }
 
-        .faq-answer p {
-            padding: 20px 0;
-            color: #ccc;
-        }
+  /* Buttons */
+  .utility-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
 
-        /* The active class handles the toggle state */
-        .faq-question.active + .faq-answer {
-            max-height: 200px; /* Adjust as needed for content length */
-            padding: 0 20px 20px;
-        }
-        
-        /* ------------------- Buttons Section ------------------- */
-        .utility-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 30px 0;
-            flex-wrap: wrap;
-        }
+  .utility-btn {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
 
-        .utility-btn {
-            background-color: var(--secondary-color);
-            color: var(--text-color);
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-        
-        .utility-btn:hover {
-            background-color: #00695c;
-            transform: translateY(-2px);
-        }
+  .utility-btn:hover {
+    background-color: #00695c;
+    transform: translateY(-2px);
+  }
 
-        /* Scroll-to-top button */
-        #scroll-to-top {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: var(--accent-color);
-            color: var(--primary-color);
-            border: none;
-            border-radius: 50%;
-            width: 45px;
-            height: 45px;
-            font-size: 1.2rem;
-            cursor: pointer;
-            display: none;
-            opacity: 0.8;
-            transition: opacity 0.3s ease;
-            z-index: 1000;
-        }
+  /* Scroll to top button */
+  #scroll-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: none;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+  }
 
-        #scroll-to-top:hover {
-            opacity: 1;
-        }
+  #scroll-to-top:hover {
+    opacity: 1;
+  }
 
-        /* ------------------- Footer ------------------- */
-        .footer {
-            text-align: center;
-            padding: 20px 0;
-            color: #777;
-            font-size: 0.8rem;
-        }
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px 0;
+    color: #777;
+    font-size: 0.8rem;
+  }
 
-        /* ------------------- Responsive Design ------------------- */
-        /* Tablets and smaller laptops */
-        @media (min-width: 601px) and (max-width: 1024px) {
-            .header h1 {
-                font-size: 2rem;
-            }
-        }
-        
-        /* Mobile phones */
-        @media (max-width: 600px) {
-            .header h1 {
-                font-size: 1.8rem;
-            }
-            .header p {
-                font-size: 0.9rem;
-            }
-            .utility-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            .utility-btn {
-                width: 100%;
-            }
-        }
-    </style>
+  /* Responsive styles */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .header h1 {
+      font-size: 2rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .header h1 {
+      font-size: 1.8rem;
+    }
+    .header p {
+      font-size: 0.9rem;
+    }
+    .utility-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+    .utility-btn {
+      width: 100%;
+    }
+  }
+</style>
 </head>
 <body>
+<header class="header">
+  <div class="container">
+    <h1>Frequently Asked Questions</h1>
+    <p>Answers to your most common questions.</p>
+  </div>
+</header>
+<main class="container">
+  <div class="utility-buttons">
+    <button id="toggle-all-btn" class="utility-btn">Expand All</button>
+    <button id="theme-toggle" class="utility-btn">Toggle Light Mode</button>
+  </div>
+  <section class="faq-section" id="faq-section">
+    <div class="faq-item">
+      <button class="faq-question">
+        What are the accepted payment methods?
+        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+      </button>
+      <div class="faq-answer">
+        <p>We accept all major credit cards, PayPal, and bank transfers. You can select your preferred payment method during checkout.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        How long does shipping take?
+        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+      </button>
+      <div class="faq-answer">
+        <p>Standard shipping typically takes 5-7 business days. We also offer expedited shipping options for an additional fee.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Can I return an item?
+        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, we have a 30-day return policy. Items must be in their original condition and packaging. Please contact our support team to initiate a return.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        How can I track my order?
+        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+      </button>
+      <div class="faq-answer">
+        <p>Once your order is shipped, you will receive an email with a tracking number and a link to the carrier's website. You can also log in to your account to view the status of your order.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Do you offer international shipping?
+        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, we ship to many countries worldwide. Shipping costs and times will vary based on your location and will be calculated at checkout.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        How do I create an account?
+        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+      </button>
+      <div class="faq-answer">
+        <p>You can create an account by clicking on the "Sign Up" or "Create Account" link in the top right corner of our website. Just fill in your details to get started.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Is my personal information secure?
+        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+      </button>
+      <div class="faq-answer">
+        <p>We use industry-standard security protocols to protect your data. Your personal information is encrypted and stored securely.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<button id="scroll-to-top" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2025 FAQ Page. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const faqItems = document.querySelectorAll('.faq-item');
+    const toggleAllBtn = document.getElementById('toggle-all-btn');
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    let isAllExpanded = false;
 
-    <header class="header">
-        <div class="container">
-            <h1>Frequently Asked Questions</h1>
-            <p>Answers to your most common questions.</p>
-        </div>
-    </header>
+    // Accordion toggle for individual questions
+    faqItems.forEach(item => {
+      const questionBtn = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
 
-    <main class="container">
-        <div class="utility-buttons">
-            <button id="toggle-all-btn" class="utility-btn">Expand All</button>
-            <button id="theme-toggle" class="utility-btn">Toggle Light Mode</button>
-        </div>
-        
-        <section class="faq-section" id="faq-section">
-            <div class="faq-item">
-                <button class="faq-question">
-                    What are the accepted payment methods?
-                    <span class="icon"><i class="fas fa-chevron-down"></i></span>
-                </button>
-                <div class="faq-answer">
-                    <p>We accept all major credit cards, PayPal, and bank transfers. You can select your preferred payment method during checkout.</p>
-                </div>
-            </div>
-            
-            <div class="faq-item">
-                <button class="faq-question">
-                    How long does shipping take?
-                    <span class="icon"><i class="fas fa-chevron-down"></i></span>
-                </button>
-                <div class="faq-answer">
-                    <p>Standard shipping typically takes 5-7 business days. We also offer expedited shipping options for an additional fee.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">
-                    Can I return an item?
-                    <span class="icon"><i class="fas fa-chevron-down"></i></span>
-                </button>
-                <div class="faq-answer">
-                    <p>Yes, we have a 30-day return policy. Items must be in their original condition and packaging. Please contact our support team to initiate a return.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">
-                    How can I track my order?
-                    <span class="icon"><i class="fas fa-chevron-down"></i></span>
-                </button>
-                <div class="faq-answer">
-                    <p>Once your order is shipped, you will receive an email with a tracking number and a link to the carrier's website. You can also log in to your account to view the status of your order.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">
-                    Do you offer international shipping?
-                    <span class="icon"><i class="fas fa-chevron-down"></i></span>
-                </button>
-                <div class="faq-answer">
-                    <p>Yes, we ship to many countries worldwide. Shipping costs and times will vary based on your location and will be calculated at checkout.</p>
-                </div>
-            </div>
-            
-            <div class="faq-item">
-                <button class="faq-question">
-                    How do I create an account?
-                    <span class="icon"><i class="fas fa-chevron-down"></i></span>
-                </button>
-                <div class="faq-answer">
-                    <p>You can create an account by clicking on the "Sign Up" or "Create Account" link in the top right corner of our website. Just fill in your details to get started.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">
-                    Is my personal information secure?
-                    <span class="icon"><i class="fas fa-chevron-down"></i></span>
-                </button>
-                <div class="faq-answer">
-                    <p>We use industry-standard security protocols to protect your data. Your personal information is encrypted and stored securely.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <button id="scroll-to-top" title="Go to top"><i class="fas fa-arrow-up"></i></button>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 FAQ Page. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const faqItems = document.querySelectorAll('.faq-item');
-            const toggleAllBtn = document.getElementById('toggle-all-btn');
-            const scrollToTopBtn = document.getElementById('scroll-to-top');
-            const themeToggleBtn = document.getElementById('theme-toggle');
-            let isAllExpanded = false;
-
-            // Accordion functionality for individual FAQ items
-            faqItems.forEach(item => {
-                const questionBtn = item.querySelector('.faq-question');
-                const answer = item.querySelector('.faq-answer');
-
-                questionBtn.addEventListener('click', () => {
-                    // Close any other open FAQ item
-                    faqItems.forEach(otherItem => {
-                        const otherQuestionBtn = otherItem.querySelector('.faq-question');
-                        if (otherQuestionBtn !== questionBtn && otherQuestionBtn.classList.contains('active')) {
-                            otherQuestionBtn.classList.remove('active');
-                            const otherAnswer = otherItem.querySelector('.faq-answer');
-                            otherAnswer.style.maxHeight = '0';
-                            otherAnswer.style.padding = '0 20px';
-                        }
-                    });
-
-                    // Toggle the active class on the clicked item
-                    questionBtn.classList.toggle('active');
-
-                    // Set max-height for smooth transition
-                    if (questionBtn.classList.contains('active')) {
-                        answer.style.maxHeight = answer.scrollHeight + 'px';
-                        answer.style.padding = '0 20px 20px';
-                    } else {
-                        answer.style.maxHeight = '0';
-                        answer.style.padding = '0 20px';
-                    }
-                });
-            });
-
-            // "Expand All / Collapse All" button functionality
-            toggleAllBtn.addEventListener('click', () => {
-                isAllExpanded = !isAllExpanded;
-                toggleAllBtn.textContent = isAllExpanded ? 'Collapse All' : 'Expand All';
-
-                faqItems.forEach(item => {
-                    const questionBtn = item.querySelector('.faq-question');
-                    const answer = item.querySelector('.faq-answer');
-                    
-                    if (isAllExpanded) {
-                        questionBtn.classList.add('active');
-                        answer.style.maxHeight = answer.scrollHeight + 'px';
-                        answer.style.padding = '0 20px 20px';
-                    } else {
-                        questionBtn.classList.remove('active');
-                        answer.style.maxHeight = '0';
-                        answer.style.padding = '0 20px';
-                    }
-                });
-            });
-
-            // Scroll-to-top button functionality
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 300) {
-                    scrollToTopBtn.style.display = 'block';
-                } else {
-                    scrollToTopBtn.style.display = 'none';
-                }
-            });
-
-            scrollToTopBtn.addEventListener('click', () => {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
-            
-            // Light/Dark mode toggle
-            themeToggleBtn.addEventListener('click', () => {
-                document.body.classList.toggle('light-mode');
-                const isLightMode = document.body.classList.contains('light-mode');
-                themeToggleBtn.textContent = isLightMode ? 'Toggle Dark Mode' : 'Toggle Light Mode';
-            });
+      questionBtn.addEventListener('click', () => {
+        // Close others
+        faqItems.forEach(other => {
+          const otherBtn = other.querySelector('.faq-question');
+          const otherAnswer = other.querySelector('.faq-answer');
+          if (otherBtn !== questionBtn && otherBtn.classList.contains('active')) {
+            otherBtn.classList.remove('active');
+            otherAnswer.style.maxHeight = '0';
+            otherAnswer.style.padding = '0 20px';
+          }
         });
-    </script>
+        // Toggle current
+        questionBtn.classList.toggle('active');
+        if (questionBtn.classList.contains('active')) {
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          answer.style.padding = '0 20px 20px';
+        } else {
+          answer.style.maxHeight = '0';
+          answer.style.padding = '0 20px';
+        }
+      });
+    });
+
+    // Expand/Collapse all
+    document.getElementById('toggle-all-btn').addEventListener('click', () => {
+      isAllExpanded = !isAllExpanded;
+      document.getElementById('toggle-all-btn').textContent = isAllExpanded ? 'Collapse All' : 'Expand All';
+      faqItems.forEach(item => {
+        const btn = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        if (isAllExpanded) {
+          btn.classList.add('active');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          answer.style.padding = '0 20px 20px';
+        } else {
+          btn.classList.remove('active');
+          answer.style.maxHeight = '0';
+          answer.style.padding = '0 20px';
+        }
+      });
+    });
+
+    // Scroll to top
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        scrollToTopBtn.style.display = 'block';
+      } else {
+        scrollToTopBtn.style.display = 'none';
+      }
+    });
+    document.getElementById('scroll-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      document.getElementById('theme-toggle').textContent = isLight ? 'Toggle Dark Mode' : 'Toggle Light Mode';
+    });
+  });
+</script>
 </body>
 </html>
